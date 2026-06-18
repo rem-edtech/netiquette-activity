@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ネチケットとデジタル参加 — アクティビティシート</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a2e;
+    --mid: #4a4a6a;
+    --rule: #dcdce8;
+    --accent: #4f46e5;
+    --accent-light: #eef2ff;
+    --paper: #fafafa;
+    --white: #ffffff;
+    --green-border: #6ee7b7; --green-text: #065f46; --green-bg: #ecfdf5;
+    --red-border: #fca5a5;   --red-text: #991b1b;   --red-bg: #fef2f2;
+    --yellow-border: #fcd34d; --yellow-text: #78350f; --yellow-bg: #fffbeb;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.65;
+    padding: 0;
+  }
+
+  /* ── Bilingual: Japanese = primary (bold, normal color), English = subtitle (lighter, smaller) ── */
+  .ja-primary {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+    line-height: 1.5;
+  }
+  .en-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85em;
+    font-weight: 400;
+    color: var(--mid);
+    display: block;
+    line-height: 1.4;
+    margin-top: 1px;
+  }
+  /* Inline variants */
+  .ja-primary-inline {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .en-sub-inline {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85em;
+    font-weight: 400;
+    color: var(--mid);
+    margin-left: 4px;
+  }
+
+  /* ── Page Header ── */
+  .page-header {
+    background: var(--ink);
+    color: white;
+    padding: 22px 40px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .page-header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .page-header h1 .en-sub {
+    color: #a5b4fc;
+    font-size: 13px;
+    margin-top: 3px;
+  }
+  .page-header .subtitle {
+    font-size: 10px;
+    color: #a5b4fc;
+    margin-top: 5px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── Student Info Bar ── */
+  .student-bar {
+    background: #252542;
+    padding: 12px 40px;
+    display: flex;
+    gap: 32px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .field-group label {
+    font-size: 10px;
+    color: #a5b4fc;
+    font-family: 'Noto Sans JP', monospace;
+    letter-spacing: 0.4px;
+    font-weight: 700;
+  }
+  .field-group label .en-sub-inline {
+    color: #818cf8;
+    font-size: 9px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+  .field-group input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #4f46e5;
+    color: white;
+    font-size: 13px;
+    font-family: 'Noto Sans JP', 'Inter', sans-serif;
+    outline: none;
+    padding: 2px 2px 3px;
+    min-width: 180px;
+  }
+  .field-group input.short { min-width: 110px; }
+  .field-group input::placeholder { color: #6366f1; font-size: 11px; }
+
+  /* ── Content ── */
+  .content {
+    padding: 28px 40px 48px;
+    max-width: 940px;
+    margin: 0 auto;
+  }
+
+  /* ── Principles Box ── */
+  .principles-box {
+    background: var(--accent-light);
+    border: 1.5px solid #c7d2fe;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+  }
+  .principles-box h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 14px;
+    font-family: 'Noto Sans JP', sans-serif;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .principles-box h2 .en-sub-inline {
+    font-size: 11px;
+    color: #6366f1;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+  }
+  .principles-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 28px;
+    list-style: none;
+  }
+  .principles-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .p-num {
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: 'IBM Plex Mono', monospace;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .p-text { font-size: 12.5px; line-height: 1.4; }
+  .p-text .ja-primary { font-size: 12.5px; font-weight: 700; }
+  .p-text .en-sub { font-size: 11px; color: var(--mid); margin-top: 1px; }
+
+  /* ── Section ── */
+  .section { margin-bottom: 36px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-tag {
+    background: var(--accent);
+    color: white;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .section-title { font-size: 15px; font-weight: 700; line-height: 1.2; font-family: 'Noto Sans JP', sans-serif; }
+  .section-title .en-sub { font-size: 12px; font-weight: 400; color: var(--mid); margin-top: 1px; }
+  .section-instruction {
+    color: var(--ink);
+    font-size: 12.5px;
+    margin-bottom: 14px;
+    line-height: 1.6;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 500;
+  }
+  .section-instruction .en-sub { font-size: 11.5px; margin-top: 3px; color: var(--mid); font-weight: 400; }
+
+  /* Subheadings for elements inside sections */
+  .sub-heading {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+  .sub-heading .en-sub-inline {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--mid);
+    margin-left: 6px;
+  }
+
+  /* ── Part A: Post Cards ── */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .post-card {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--white);
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .post-card-head {
+    background: var(--ink);
+    color: white;
+    padding: 6px 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .post-card-body {
+    padding: 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .post-card-body .ja-primary { font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+  .post-card-body .en-sub { font-size: 11.5px; color: var(--mid); margin-top: 0; }
+  .post-card-footer {
+    border-top: 1px solid var(--rule);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .verdict-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .verdict-label .en-sub-inline { font-size: 9.5px; color: var(--mid); }
+  
+  /* Interactive Buttons Styling */
+  .verdict-btn {
+    border: 1.5px solid var(--rule);
+    border-radius: 3px;
+    padding: 3px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    background: white;
+    cursor: pointer;
+    line-height: 1.4;
+    text-align: center;
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--mid);
+    transition: all 0.2s ease;
+  }
+  .verdict-btn .en-sub { font-size: 9px; display: block; font-weight: 400; color: inherit; }
+  
+  /* Hover States */
+  .verdict-btn.good:hover { border-color: var(--green-border); color: var(--green-text); }
+  .verdict-btn.bad:hover { border-color: var(--red-border); color: var(--red-text); }
+  .verdict-btn.mixed:hover { border-color: var(--yellow-border); color: var(--yellow-text); }
+
+  /* Active/Selected Highlight States */
+  .verdict-btn.good.active { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); box-shadow: 0 0 0 2px rgba(110, 231, 183, 0.4); }
+  .verdict-btn.bad.active { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); box-shadow: 0 0 0 2px rgba(252, 165, 165, 0.4); }
+  .verdict-btn.mixed.active { background: var(--yellow-bg); border-color: var(--yellow-border); color: var(--yellow-text); box-shadow: 0 0 0 2px rgba(252, 211, 77, 0.4); }
+
+  .reason-row {
+    width: 100%;
+    margin-top: 8px;
+  }
+  .reason-row .reason-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+    font-family: 'Noto Sans JP', sans-serif;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .reason-row .reason-label .en-sub-inline { font-size: 9.5px; color: var(--mid); font-weight: 400; }
+
+  /* ── Shared textarea style ── */
+  textarea.input-field {
+    width: 100%;
+    border: 1.5px solid var(--rule);
+    border-radius: 4px;
+    background: #f9f9fc;
+    font-size: 12.5px;
+    color: var(--ink);
+    outline: none;
+    padding: 7px 9px;
+    font-family: 'Noto Sans JP', 'Inter', sans-serif;
+    resize: none;
+    display: block;
+    line-height: 1.6;
+  }
+  textarea.input-field:focus { border-color: var(--accent); background: white; }
+  textarea.input-field.reason  { min-height: 52px; }
+  textarea.input-field.comment { min-height: 44px; }
+  textarea.input-field.draft   { min-height: 110px; }
+  textarea.input-field.draft-lg { min-height: 130px; }
+  textarea.input-field.reflect { min-height: 72px; }
+
+  /* ── Part B: Rubric ── */
+  .rubric-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    margin-bottom: 16px;
+  }
+  .rubric-table th {
+    background: var(--ink);
+    color: white;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 11px;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .rubric-table th .en-sub { font-size: 9.5px; color: #a5b4fc; margin-top: 1px; font-weight: 400; }
+  .rubric-table th:not(:first-child) { text-align: center; width: 90px; }
+  .rubric-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    font-size: 11.5px;
+  }
+  .rubric-table td .ja-primary { font-size: 11.5px; }
+  .rubric-table td .en-sub { font-size: 10.5px; }
+  .rubric-table tr:nth-child(even) td { background: #f7f7fb; }
+  .criteria-name { font-weight: 700; font-family: 'Noto Sans JP', sans-serif; font-size: 12px; }
+  .criteria-desc { color: var(--mid); font-size: 10.5px; margin-top: 1px; font-family: 'Inter', sans-serif; }
+
+  .sample-posts { display: flex; flex-direction: column; gap: 12px; }
+  .sample-post { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--white); page-break-inside: avoid; break-inside: avoid; }
+  .sample-post-head {
+    background: #f1f0f9;
+    padding: 6px 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--mid);
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sample-post-body { padding: 10px 12px; font-size: 12.5px; line-height: 1.6; }
+  .sample-post-body .ja-primary { font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+  .sample-post-body .en-sub { font-size: 11.5px; color: var(--mid); }
+
+  .score-row {
+    border-top: 1px solid var(--rule);
+    padding: 8px 12px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: #fafafa;
+  }
+  .score-group { display: flex; align-items: center; gap: 5px; }
+  .score-group label {
+    font-size: 10px;
+    color: var(--ink);
+    font-weight: 700;
+    font-family: 'Noto Sans JP', sans-serif;
+    line-height: 1.3;
+  }
+  .score-group label .en-sub-inline { font-size: 9px; color: var(--mid); font-weight: 400; }
+  .score-group input {
+    width: 34px; height: 26px;
+    border: 1.5px solid var(--rule);
+    border-radius: 3px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    outline: none;
+    background: white;
+    color: var(--ink);
+  }
+  .score-group input:focus { border-color: var(--accent); }
+  .total-score { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--mid); }
+
+  .comment-row {
+    padding: 6px 12px 10px;
+    background: #fafafa;
+    border-top: 1px solid var(--rule);
+  }
+  .comment-row .comment-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+    font-family: 'Noto Sans JP', sans-serif;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .comment-row .comment-label .en-sub-inline { font-size: 9.5px; color: var(--mid); font-weight: 400; }
+
+  /* ── Writing prompts ── */
+  .prompt-box {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.6;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .prompt-box .ja-primary { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .prompt-box .en-sub { font-size: 11.5px; font-weight: 400; margin-top: 4px; }
+
+  .checklist { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; margin-top: 8px; }
+  .checklist-item { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--ink); }
+  .checklist-item input[type="checkbox"] { margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
+  .checklist-item .ja-primary { font-size: 12.5px; display: inline; font-weight: 700; }
+  .checklist-item .en-sub { font-size: 11px; display: block; margin-top: 1px; }
+
+  /* ── Reflection ── */
+  .reflection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .reflection-card { border: 1px solid var(--rule); border-radius: 6px; padding: 12px; background: white; }
+  .reflection-card .reflect-q { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 2px; font-family: 'Noto Sans JP', sans-serif; }
+  .reflection-card .reflect-q .en-sub { font-size: 11px; font-weight: 400; color: var(--mid); margin-top: 2px; margin-bottom: 6px; }
+
+  /* ── Print ── */
+  @media print {
+    @page { margin: 12mm 14mm 12mm 14mm; size: A4; }
+    body { background: white; font-size: 11px; }
+    .page-header { background: #1a1a2e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .student-bar { background: #252542 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-tag { background: #4f46e5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .post-card-head { background: #1a1a2e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .rubric-table th { background: #1a1a2e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .p-num { background: #4f46e5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .principles-box { background: #eef2ff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .score-row { background: #fafafa !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .comment-row { background: #fafafa !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .content { padding: 16px 0 24px; }
+    .section { margin-bottom: 22px; page-break-inside: avoid; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .post-card { page-break-inside: avoid; break-inside: avoid; }
+    .sample-post { page-break-inside: avoid; break-inside: avoid; }
+    textarea.input-field { background: #f9f9fc !important; border: 1.5px solid #bbb !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    textarea.input-field.reason  { min-height: 44px; }
+    textarea.input-field.comment { min-height: 36px; }
+    textarea.input-field.draft   { min-height: 90px; margin-bottom: 12px; }
+    textarea.input-field.draft-lg { min-height: 110px; margin-bottom: 12px; }
+    textarea.input-field.reflect { min-height: 60px; }
+    .principles-list { grid-template-columns: 1fr 1fr; }
+    .field-group input { color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    /* Hide unselected borders on print to clean it up if desired */
+    .verdict-btn { border-color: #ddd !important; background: transparent !important; color: #777 !important; box-shadow: none !important; }
+    .verdict-btn.active.good { border-color: var(--green-border) !important; color: var(--green-text) !important; background: var(--green-bg) !important; }
+    .verdict-btn.active.bad { border-color: var(--red-border) !important; color: var(--red-text) !important; background: var(--red-bg) !important; }
+    .verdict-btn.active.mixed { border-color: var(--yellow-border) !important; color: var(--yellow-text) !important; background: var(--yellow-bg) !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div>
+    <h1>ネチケットとデジタル参加
+      <span class="en-sub">Netiquette &amp; Digital Participation</span>
+    </h1>
+    <div class="subtitle">FACULTY OF INTERNATIONAL STUDIES · OTEMON GAKUIN UNIVERSITY</div>
+  </div>
+</div>
+
+<!-- STUDENT INFO BAR -->
+<div class="student-bar">
+  <div class="field-group">
+    <label>氏名 <span class="en-sub-inline">NAME</span></label>
+    <input type="text" placeholder="氏名 / Full name">
+  </div>
+  <div class="field-group">
+    <label>学籍番号 <span class="en-sub-inline">STUDENT NUMBER</span></label>
+    <input type="text" class="short" placeholder="例: 2400000">
+  </div>
+  <div class="field-group">
+    <label>クラス <span class="en-sub-inline">CLASS / SECTION</span></label>
+    <input type="text" class="short" placeholder="例: English1-A">
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- PRINCIPLES -->
+  <div class="principles-box">
+    <h2>ネチケットの7原則 <span class="en-sub-inline">7 Principles of Netiquette</span></h2>
+    <ul class="principles-list">
+      <li>
+        <span class="p-num">1</span>
+        <div class="p-text">
+          <span class="ja-primary"><strong>明確・具体的に書く</strong> — 曖昧な投稿は返信を引き出せない。</span>
+          <span class="en-sub">Be clear and specific — Vague posts don't invite responses.</span>
+        </div>
+      </li>
+      <li>
+        <span class="p-num">2</span>
+        <div class="p-text">
+          <span class="ja-primary"><strong>反論するときも敬意を忘れない</strong> — オンラインでは口調が誤解されやすい。</span>
+          <span class="en-sub">Be respectful, even when you disagree — Tone is easy to misread online.</span>
+        </div>
+      </li>
+      <li>
+        <span class="p-num">3</span>
+        <div class="p-text">
+          <span class="ja-primary"><strong>話題からそれない</strong> — 脱線するとスレッドが読みにくくなる。</span>
+          <span class="en-sub">Stay on topic — Thread drift makes discussions hard to follow.</span>
+        </div>
+      </li>
+      <li>
+        <span class="p-num">4</span>
+        <div class="p-text">
+          <span class="ja-primary"><strong>他者の意見を参照する</strong> — 自分の意見の前にクラスメートの発言に触れる。</span>
+          <span class="en-sub">Acknowledge others — Reference classmates before adding your point.</span>
+        </div>
+      </li>
+      <li>
+        <span class="p-num">5</span>
+        <div class="p-text">
+          <span class="ja-primary"><strong>投稿前に見直す</strong> — スペルミスや雑な文章は信頼性を下げる。</span>
+          <span class="en-sub">Proofread before posting — Errors undermine your credibility.</span>
+        </div>
+      </li>
+      <li>
+        <span class="p-num">6</span>
+        <div class="p-text">
+          <span class="ja-primary"><strong>大文字の乱用・記号の過剰使用を避ける</strong> — 怒鳴っているように見える。</span>
+          <span class="en-sub">Avoid ALL-CAPS and excessive punctuation — IT FEELS LIKE SHOUTING!!!</span>
+        </div>
+      </li>
+      <li>
+        <span class="p-num">7</span>
+        <div class="p-text">
+          <span class="ja-primary"><strong>余裕を持って投稿する</strong> — ギリギリの投稿ではクラスメートが返信できない。</span>
+          <span class="en-sub">Be timely — Last-minute posts mean no one can respond to you.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- PART A -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-tag">PART A</span>
+      <div class="section-title">良い投稿・悪い投稿
+        <span class="en-sub">Good Post / Bad Post</span>
+      </div>
+    </div>
+    <p class="section-instruction">
+      各ディスカッション投稿を読み、判定（良い・悪い・どちらとも）を選び、理由を1つ書いてください。
+      <span class="en-sub">Read each discussion post. Choose your verdict — Good, Bad, or Mixed — and write one reason for your choice.</span>
+    </p>
+
+    <div class="posts-grid">
+
+      <div class="post-card">
+        <div class="post-card-head"><span>投稿 #1 / Post #1</span><span>SNSとプライバシー / Social Media &amp; Privacy</span></div>
+        <div class="post-card-body">
+          <span class="ja-primary">ユキのInstagramに関する意見に同意します。私もアプリはデータを収集しすぎていると思います。例えば、TikTokを削除したら他のアプリへのターゲット広告が減りました。同じ経験をした人はいますか？</span>
+          <span class="en-sub">I agree with what Yuki said about Instagram. I also think apps collect too much data. When I deleted TikTok I noticed fewer targeted ads on other apps. I wonder if others had the same experience?</span>
+        </div>
+        <div class="post-card-footer">
+          <span class="verdict-label">判定 <span class="en-sub-inline">Verdict</span>:</span>
+          <span class="verdict-btn good">良い<span class="en-sub">GOOD</span></span>
+          <span class="verdict-btn bad">悪い<span class="en-sub">BAD</span></span>
+          <span class="verdict-btn mixed">どちらとも<span class="en-sub">MIXED</span></span>
+          <div class="reason-row">
+            <span class="reason-label">理由 <span class="en-sub-inline">Because:</span></span>
+            <textarea class="input-field reason" placeholder="理由を書く / write your reason"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-card-head"><span>投稿 #2 / Post #2</span><span>SNSとプライバシー / Social Media &amp; Privacy</span></div>
+        <div class="post-card-body">
+          <span class="ja-primary">プライバシーはとても大切だと思います！！！みんなすぐにSNSを削除すべきです。危険だし、企業は悪です。誰も使うべきではありません。これが私の意見です。</span>
+          <span class="en-sub">I THINK PRIVACY IS VERY IMPORTANT!!! Everyone should delete social media immediately. Its dangerous and companies are evil. No one should use it. Thats my opinion.</span>
+        </div>
+        <div class="post-card-footer">
+          <span class="verdict-label">判定 <span class="en-sub-inline">Verdict</span>:</span>
+          <span class="verdict-btn good">良い<span class="en-sub">GOOD</span></span>
+          <span class="verdict-btn bad">悪い<span class="en-sub">BAD</span></span>
+          <span class="verdict-btn mixed">どちらとも<span class="en-sub">MIXED</span></span>
+          <div class="reason-row">
+            <span class="reason-label">理由 <span class="en-sub-inline">Because:</span></span>
+            <textarea class="input-field reason" placeholder="理由を書く / write your reason"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-card-head"><span>投稿 #3 / Post #3</span><span>SNSとプライバシー / Social Media &amp; Privacy</span></div>
+        <div class="post-card-body">
+          <span class="ja-primary">SNSは良い面も悪い面もあると思います。このトピックについてはたくさんの意見があります。投稿を読んでくれてありがとうございます。</span>
+          <span class="en-sub">I think social media is good and bad. There are many opinions about this topic. Thank you for reading my post.</span>
+        </div>
+        <div class="post-card-footer">
+          <span class="verdict-label">判定 <span class="en-sub-inline">Verdict</span>:</span>
+          <span class="verdict-btn good">良い<span class="en-sub">GOOD</span></span>
+          <span class="verdict-btn bad">悪い<span class="en-sub">BAD</span></span>
+          <span class="verdict-btn mixed">どちらとも<span class="en-sub">MIXED</span></span>
+          <div class="reason-row">
+            <span class="reason-label">理由 <span class="en-sub-inline">Because:</span></span>
+            <textarea class="input-field reason" placeholder="理由を書く / write your reason"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-card-head"><span>投稿 #4 / Post #4</span><span>SNSとプライバシー / Social Media &amp; Privacy</span></div>
+        <div class="post-card-body">
+          <span class="ja-primary">投稿#2には丁重に反論します。プライバシーの懸念は本物ですが、すべてのSNSを削除することは多くの人にとって現実的ではありません。より実用的な方法は、プライバシー設定を調整し、共有する内容を選ぶことかもしれません。試した人はいますか？</span>
+          <span class="en-sub">I respectfully disagree with Post #2. Privacy concerns are real, but deleting all social media is not realistic. A more practical approach might be adjusting privacy settings and being selective about what we share. Has anyone tried this?</span>
+        </div>
+        <div class="post-card-footer">
+          <span class="verdict-label">判定 <span class="en-sub-inline">Verdict</span>:</span>
+          <span class="verdict-btn good">良い<span class="en-sub">GOOD</span></span>
+          <span class="verdict-btn bad">悪い<span class="en-sub">BAD</span></span>
+          <span class="verdict-btn mixed">どちらとも<span class="en-sub">MIXED</span></span>
+          <div class="reason-row">
+            <span class="reason-label">理由 <span class="en-sub-inline">Because:</span></span>
+            <textarea class="input-field reason" placeholder="理由を書く / write your reason"></textarea>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PART B -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-tag">PART B</span>
+      <div class="section-title">投稿を評価する
+        <span class="en-sub">Rate the Post</span>
+      </div>
+    </div>
+    <p class="section-instruction">
+      ルーブリックを使って各投稿を採点（基準ごとに1〜4点）し、コメントを1行書いてください。
+      <span class="en-sub">Use the rubric to score each sample post (1–4 per criterion), then add a one-line comment.</span>
+    </p>
+
+    <table class="rubric-table">
+      <thead>
+        <tr>
+          <th>評価基準<span class="en-sub">Criterion</span></th>
+          <th>4 — 優秀<span class="en-sub">Excellent</span></th>
+          <th>3 — 良い<span class="en-sub">Good</span></th>
+          <th>2 — 改善要<span class="en-sub">Needs Work</span></th>
+          <th>1 — 不十分<span class="en-sub">Poor</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="criteria-name">関連性</div><div class="criteria-desc">Relevance — Stays on topic</div></td>
+          <td><span class="ja-primary">主題に正確に答え、新たな視点を加えている</span><span class="en-sub">Directly addresses prompt; adds insight</span></td>
+          <td><span class="ja-primary">おおむねトピックに沿っている</span><span class="en-sub">On topic with minor drift</span></td>
+          <td><span class="ja-primary">やや的外れ</span><span class="en-sub">Loosely related</span></td>
+          <td><span class="ja-primary">トピックを無視</span><span class="en-sub">Ignores the topic</span></td>
+        </tr>
+        <tr>
+          <td><div class="criteria-name">明確さ</div><div class="criteria-desc">Clarity — Easy to understand</div></td>
+          <td><span class="ja-primary">明確・具体的・構成が良い</span><span class="en-sub">Clear, specific, well-structured</span></td>
+          <td><span class="ja-primary">概ね明確</span><span class="en-sub">Mostly clear; minor confusion</span></td>
+          <td><span class="ja-primary">一部わかりにくい</span><span class="en-sub">Hard to follow in places</span></td>
+          <td><span class="ja-primary">理解が難しい</span><span class="en-sub">Very difficult to understand</span></td>
+        </tr>
+        <tr>
+          <td><div class="criteria-name">敬意</div><div class="criteria-desc">Respect — Appropriate tone</div></td>
+          <td><span class="ja-primary">丁寧で礼儀正しい反論ができている</span><span class="en-sub">Professional; respectful disagreement</span></td>
+          <td><span class="ja-primary">礼儀正しい</span><span class="en-sub">Polite; no tone issues</span></td>
+          <td><span class="ja-primary">やや失礼・ぶっきらぼう</span><span class="en-sub">Slightly dismissive or blunt</span></td>
+          <td><span class="ja-primary">失礼・攻撃的</span><span class="en-sub">Rude or aggressive</span></td>
+        </tr>
+        <tr>
+          <td><div class="criteria-name">関与</div><div class="criteria-desc">Engagement — Connects to others</div></td>
+          <td><span class="ja-primary">クラスメートに言及し、返信を促している</span><span class="en-sub">References classmates; invites reply</span></td>
+          <td><span class="ja-primary">1つの繋がりや質問がある</span><span class="en-sub">One connection or question</span></td>
+          <td><span class="ja-primary">自己完結で他者への言及なし</span><span class="en-sub">Self-contained; no outreach</span></td>
+          <td><span class="ja-primary">議論の文脈を完全に無視</span><span class="en-sub">Ignores discussion context</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sample-posts">
+
+      <div class="sample-post">
+        <div class="sample-post-head"><span>サンプル投稿 A / Sample Post A</span><span>役立つデジタルツール / Useful Digital Tools</span></div>
+        <div class="sample-post-body">
+          <span class="ja-primary">私は毎日Googleマップを使っています。道案内だけでなく、新しい場所を探すためにも使います。レビューや写真が見られる点が気に入っています。最も便利なアプリだと思います。他の人が何を使っているかはわかりません。</span>
+          <span class="en-sub">I use Google Maps every day not just for directions but to explore new places. I like that it shows reviews and photos. I think it is the most useful app. I don't know what other people use.</span>
+        </div>
+        <div class="score-row">
+          <div class="score-group"><label>関連性<span class="en-sub-inline">REL</span></label><input type="text" maxlength="1"></div>
+          <div class="score-group"><label>明確さ<span class="en-sub-inline">CLR</span></label><input type="text" maxlength="1"></div>
+          <div class="score-group"><label>敬意<span class="en-sub-inline">RSP</span></label><input type="text" maxlength="1"></div>
+          <div class="score-group"><label>関与<span class="en-sub-inline">ENG</span></label><input type="text" maxlength="1"></div>
+          <div class="total-score">合計 / TOTAL: &nbsp;&nbsp;/ 16</div>
+        </div>
+        <div class="comment-row">
+          <span class="comment-label">コメント <span class="en-sub-inline">Comment:</span></span>
+          <textarea class="input-field comment" placeholder="強み・改善点を1つ / one strength or improvement"></textarea>
+        </div>
+      </div>
+
+      <div class="sample-post">
+        <div class="sample-post-head"><span>サンプル投稿 B / Sample Post B</span><span>役立つデジタルツール / Useful Digital Tools</span></div>
+        <div class="sample-post-body">
+          <span class="ja-primary">ケンジのNotionについての意見を踏まえて — 私は先学期から使い始め、課題の整理方法が変わりました。改善してほしい点はモバイルアプリの速度で、たまに遅くなります。モバイルの学習アプリはデスクトップより遅いと感じる人はいますか？</span>
+          <span class="en-sub">Building on what Kenji said about Notion — I started using it last semester and it changed how I organize my assignments. One feature I'd improve is the mobile app speed; it lags sometimes. Do others find mobile study apps slower than desktop versions?</span>
+        </div>
+        <div class="score-row">
+          <div class="score-group"><label>関連性<span class="en-sub-inline">REL</span></label><input type="text" maxlength="1"></div>
+          <div class="score-group"><label>明確さ<span class="en-sub-inline">CLR</span></label><input type="text" maxlength="1"></div>
+          <div class="score-group"><label>敬意<span class="en-sub-inline">RSP</span></label><input type="text" maxlength="1"></div>
+          <div class="score-group"><label>関与<span class="en-sub-inline">ENG</span></label><input type="text" maxlength="1"></div>
+          <div class="total-score">合計 / TOTAL: &nbsp;&nbsp;/ 16</div>
+        </div>
+        <div class="comment-row">
+          <span class="comment-label">コメント <span class="en-sub-inline">Comment:</span></span>
+          <textarea class="input-field comment" placeholder="強み・改善点を1つ / one strength or improvement"></textarea>
+        </div>
+      </div>
+
+      <div class="sample-post">
+        <div class="sample-post-head"><span>サンプル投稿 C / Sample Post C</span><span>役立つデジタルツール / Useful Digital Tools</span></div>
+        <div class="sample-post-body">
+          <span class="ja-primary">アプリは過大評価されすぎです。誰も必要としていません。紙を使えばいい。デジタル生活なんてくだらないし、テクノロジーを強制されることにうんざりしています。それに先生は学生のことをわかっていません。</span>
+          <span class="en-sub">Apps are so overrated. Nobody needs them. Just use paper. This whole digital life thing is stupid and I'm tired of being forced to use technology. Also the teacher doesn't understand students.</span>
+        </div>
+        <div class="score-row">
+          <div class="score-group"><label>関連性<span class="en-sub-inline">REL</span></label><input type="text" maxlength="1"></div>
+          <div class="score-group"><label>明確さ<span class="en-sub-inline">CLR</span></label><input type="text" maxlength="1"></div>
+          <div class="score-group"><label>敬意<span class="en-sub-inline">RSP</span></label><input type="text" maxlength="1"></div>
+          <div class="score-group"><label>関与<span class="en-sub-inline">ENG</span></label><input type="text" maxlength="1"></div>
+          <div class="total-score">合計 / TOTAL: &nbsp;&nbsp;/ 16</div>
+        </div>
+        <div class="comment-row">
+          <span class="comment-label">コメント <span class="en-sub-inline">Comment:</span></span>
+          <textarea class="input-field comment" placeholder="強み・改善点を1つ / one strength or improvement"></textarea>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PART C -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-tag">PART C</span>
+      <div class="section-title">自分の投稿を書く
+        <span class="en-sub">Write Your Own Post</span>
+      </div>
+    </div>
+    <p class="section-instruction">
+      以下のプロンプトに答える3〜5文のディスカッション投稿を書いてください。チェックリストで見直してから完成させましょう。
+      <span class="en-sub">Write a 3–5 sentence discussion post responding to the prompt. Use the checklist to review before you finish.</span>
+    </p>
+
+    <div class="prompt-box">
+      💬 <span class="ja-primary"><strong>プロンプト：</strong>日常生活や勉強で定期的に使っているデジタルツールやアプリを1つ紹介してください。どんな点が便利で、どんな点を改善してほしいですか？</span>
+      <span class="en-sub"><strong>Prompt:</strong> Describe one digital tool or app you use regularly for studying or daily life. What makes it useful — and what could be improved about it?</span>
+    </div>
+
+    <textarea class="input-field draft" placeholder="ここに投稿を書いてください… / Write your post here..." style="margin-bottom: 16px;"></textarea>
+
+    <div class="sub-heading">自己評価 <span class="en-sub-inline">Self-Evaluation</span></div>
+    <div class="checklist">
+      <div class="checklist-item"><input type="checkbox"><span><span class="ja-primary">投稿がプロンプトに明確に関連している。</span><span class="en-sub">My post is clearly related to the prompt.</span></span></div>
+      <div class="checklist-item"><input type="checkbox"><span><span class="ja-primary">一般的な発言だけでなく、具体的例を挙げた。</span><span class="en-sub">I gave a specific example, not just a general statement.</span></span></div>
+      <div class="checklist-item"><input type="checkbox"><span><span class="ja-primary">トーンが丁寧でプロフェッショナルである。</span><span class="en-sub">My tone is respectful and professional.</span></span></div>
+      <div class="checklist-item"><input type="checkbox"><span><span class="ja-primary">質問で終わるか、クラスメートの返信を促している。</span><span class="en-sub">I ended with a question or invited a response from classmates.</span></span></div>
+      <div class="checklist-item"><input type="checkbox"><span><span class="ja-primary">スペルと文法を見直した。</span><span class="en-sub">I proofread for spelling and grammar.</span></span></div>
+    </div>
+  </div>
+
+  <!-- PART D -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-tag">PART D</span>
+      <div class="section-title">意見を書く：オンラインvs対面
+        <span class="en-sub">Opinion Writing: Online vs. Face-to-Face</span>
+      </div>
+    </div>
+    <p class="section-instruction">
+      以下の意見文を読み、賛成・反対のどちらかを選んで4〜6文で意見を述べてください。自分の経験から少なくとも1つの具体例を使いましょう。
+      <span class="en-sub">Read the statement. Do you agree or disagree? Write 4–6 sentences explaining your opinion. Use at least one real example from your own experience.</span>
+    </p>
+
+    <div class="prompt-box">
+      🗣️ <span class="ja-primary"><strong>意見文：</strong>「オンラインコミュニケーションは誤解されやすいため、対面コミュニケーションより難しい。」</span>
+      <span class="en-sub"><strong>Statement:</strong> "Online communication is more difficult than face-to-face communication because it is easier to be misunderstood."</span>
+    </div>
+
+    <textarea class="input-field draft-lg" placeholder="ここに意見を書いてください… / Write your opinion here..." style="margin-bottom: 16px;"></textarea>
+
+    <div class="sub-heading">自己評価 <span class="en-sub-inline">Self-Evaluation</span></div>
+    <div class="checklist">
+      <div class="checklist-item"><input type="checkbox"><span><span class="ja-primary">最初の文で賛成・反対を明確に述べている。</span><span class="en-sub">I clearly state whether I agree or disagree in my first sentence.</span></span></div>
+      <div class="checklist-item"><input type="checkbox"><span><span class="ja-primary">自分の意見の理由を少なくとも1つ挙げている。</span><span class="en-sub">I give at least one specific reason for my opinion.</span></span></div>
+      <div class="checklist-item"><input type="checkbox"><span><span class="ja-primary">自分の生活や経験からの具体例を含めている。</span><span class="en-sub">I include a real example from my own life or experience.</span></span></div>
+      <div class="checklist-item"><input type="checkbox"><span><span class="ja-primary">反対意見にも触れている。</span><span class="en-sub">I acknowledge the other side of the argument.</span></span></div>
+      <div class="checklist-item"><input type="checkbox"><span><span class="ja-primary">4〜6文で書かれており、読みやすい。</span><span class="en-sub">My writing is 4–6 sentences and easy to follow.</span></span></div>
+    </div>
+  </div>
+
+  <!-- REFLECTION -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-tag">REFLECT</span>
+      <div class="section-title">振り返り
+        <span class="en-sub">Quick Reflection</span>
+      </div>
+    </div>
+    <div class="reflection-grid">
+      <div class="reflection-card">
+        <div class="reflect-q">自分にとって最も難しいネチケットの原則はどれですか？なぜですか？
+          <span class="en-sub">Which netiquette principle is hardest for you personally? Why?</span>
+        </div>
+        <textarea class="input-field reflect" placeholder="ここに書いてください… / Write here..."></textarea>
+      </div>
+      <div class="reflection-card">
+        <div class="reflect-q">次回のオンライン投稿で変えようと思うこと：
+          <span class="en-sub">One thing you will do differently in your next online post:</span>
+        </div>
+        <textarea class="input-field reflect" placeholder="ここに書いてください… / Write here..."></textarea>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- JAVASCRIPT FOR INTERACTIVE BUTTONS -->
+<script>
+  document.querySelectorAll('.post-card-footer').forEach(footer => {
+    const buttons = footer.querySelectorAll('.verdict-btn');
+    
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Remove the active class from all buttons in this specific card's footer
+        buttons.forEach(btn => btn.classList.remove('active'));
+        
+        // Add the active class to the clicked button
+        button.classList.add('active');
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
